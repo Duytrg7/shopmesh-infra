@@ -1,0 +1,11 @@
+# Terraform working files – never commit these
+# downloaded providers and modules (re-created by "terraform init")
+.terraform/
+# state = Terraform's memory; can contain secrets -> lives in S3, not in Git
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+# variable values may contain secrets; commit *.tfvars.example instead
+*.tfvars
+# NOTE: .terraform.lock.hcl IS committed - it pins exact provider versions for everyone
