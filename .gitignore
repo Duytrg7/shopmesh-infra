@@ -9,3 +9,5 @@ crash.log
 # variable values may contain secrets; commit *.tfvars.example instead
 *.tfvars
 # NOTE: .terraform.lock.hcl IS committed - it pins exact provider versions for everyone
+# saved plans can contain secret values
+*.tfplan

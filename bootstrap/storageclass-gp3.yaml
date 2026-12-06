@@ -1,0 +1,13 @@
+# Default StorageClass for EKS (EKS ships only gp2 with the legacy in-tree provisioner, not default).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true" # PVCs without storageClassName land here
+provisioner: ebs.csi.aws.com            # the EBS CSI driver fixed in Step 2
+volumeBindingMode: WaitForFirstConsumer # create the volume in the AZ of the node that runs the Pod
+reclaimPolicy: Delete                   # deleting the PVC deletes the EBS volume (no orphan cost)
+parameters:
+  type: gp3
+  encrypted: "true"

@@ -11,7 +11,8 @@ module "vpc" {
   public_subnets  = ["10.0.0.0/24", "10.0.1.0/24"]         # route to the internet via the Internet Gateway
   private_subnets = ["10.0.10.0/24", "10.0.11.0/24"]       # no inbound internet access (EKS nodes later)
 
-  enable_nat_gateway   = false # NAT costs ~$0.06/hour + data → only turned on during EKS sessions
+  enable_nat_gateway = var.eks_enabled   # NAT only while EKS exists (~$0.059/h)
+  single_nat_gateway = true              # one NAT for both private subnets (cheaper, less HA)
   enable_dns_hostnames = true  # machines get DNS names (EKS needs this)
 
   # Tags EKS reads later to know where to put internet-facing / internal load balancers
