@@ -31,7 +31,8 @@ fi
 
 step "2. Namespaces + istio-injection label on dev (label BEFORE any Pod exists)"
 for ns in "${NAMESPACES[@]}"; do
-  k create namespace "$ns" --dry-run=client -o yaml | k apply -f -
+  # create only if missing: shopmesh-dev is owned by ArgoCD (mesh/dev/namespace.yaml) – do not fight the owner
+  k get namespace "$ns" >/dev/null 2>&1 || k create namespace "$ns"
 done
 k label namespace shopmesh-dev istio-injection=enabled --overwrite
 
