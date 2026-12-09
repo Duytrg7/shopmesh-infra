@@ -1,0 +1,23 @@
+# Istio install config for every cluster (minikube and EKS):
+#   istioctl install -f cluster-bootstrap/istio.yaml -y
+# istioctl treats this file as the WHOLE desired config: anything not written here goes back to the default.
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal                 # istiod only, no ingress/egress gateway (Day 18)
+  components:
+    pilot:                         # "pilot" = istiod
+      k8s:
+        resources:
+          requests:
+            cpu: 100m              # Day 18: small requests so istiod fits on minikube
+            memory: 512Mi
+  meshConfig:
+    enableTracing: true
+    defaultConfig:
+      tracing: {}                  # turn off the old (pre-Telemetry API) tracing settings
+    extensionProviders:            # "where to send": a named tracing backend
+    - name: jaeger                 # referenced by the Telemetry resource in shopmesh-gitops
+      opentelemetry:
+        service: jaeger-collector.istio-system.svc.cluster.local
+        port: 4317                 # OTLP gRPC port of the Jaeger collector
