@@ -51,7 +51,7 @@ k apply -n argocd --server-side --force-conflicts \
   -f "https://raw.githubusercontent.com/argoproj/argo-cd/${ARGOCD_VERSION}/manifests/install.yaml" >/dev/null
 k -n argocd rollout status deploy/argocd-server --timeout=5m
 
-step "5. Istio (profile minimal + tracing -> Jaeger) from istio.yaml"
+step "5. Istio (minimal + ingress gateway + tracing -> Jaeger) from istio.yaml"
 istioctl install --context "$TARGET" -f "$HERE/istio.yaml" -y
 k -n istio-system rollout status deploy/istiod --timeout=5m
 
