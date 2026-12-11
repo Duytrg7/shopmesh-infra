@@ -4,7 +4,7 @@
 apiVersion: install.istio.io/v1alpha1
 kind: IstioOperator
 spec:
-  profile: minimal                 # istiod only, no ingress/egress gateway (Day 18)
+  profile: minimal                 # istiod; ingress gateway added below (Day 28)
   components:
     pilot:                         # "pilot" = istiod
       k8s:
@@ -12,6 +12,16 @@ spec:
           requests:
             cpu: 100m              # Day 18: small requests so istiod fits on minikube
             memory: 512Mi
+    ingressGateways:               # Day 28: front door of the mesh (Envoy running alone, not a sidecar)
+    - name: istio-ingressgateway
+      enabled: true
+      k8s:
+        resources:
+          requests:
+            cpu: 50m               # small requests so it fits on minikube
+            memory: 128Mi
+        serviceAnnotations:        # Service type LoadBalancer: on EKS ask AWS for an NLB (ignored on minikube)
+          service.beta.kubernetes.io/aws-load-balancer-type: nlb
   meshConfig:
     enableTracing: true
     defaultConfig:
